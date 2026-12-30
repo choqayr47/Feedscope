@@ -2,8 +2,15 @@
 
 from __future__ import annotations
 
+import base64
+from pathlib import Path
+
 import plotly.graph_objects as go
 import streamlit as st
+
+# Logo (source : assets/logo.svg)
+LOGO_URI = "data:image/svg+xml;base64," + base64.b64encode(
+    (Path(__file__).parent / "assets" / "logo.svg").read_bytes()).decode()
 
 # Surfaces, texte, bordures
 BG = "#151219"
@@ -179,7 +186,9 @@ for _name in ("BRASS", "BORDER", "SURFACE", "ON_BRASS"):
 def inject_theme() -> None:
     """Injecte le CSS ; en cas d'échec, l'application garde le thème de config.toml."""
     try:
-        st.markdown(_CSS + _REFINE, unsafe_allow_html=True)
+        logo = (f'<style>.brand-mark {{ background: url("{LOGO_URI}") center / contain no-repeat !important; '
+                'font-size: 0 !important; clip-path: none !important; }</style>')
+        st.markdown(_CSS + _REFINE + logo, unsafe_allow_html=True)
     except Exception:  # repli sûr : le style ne doit jamais bloquer l'application
         pass
 
