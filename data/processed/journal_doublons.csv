@@ -1,0 +1,7 @@
+﻿id_supprime;id_conserve;motif_doublon;produit;canal;date_supprime;commentaire_brut;commentaire_normalise
+A013;A004;Doublon exact;Ordinateur portable;Réseaux sociaux;2026-10-02;Qualité horrible, le produit est cassé après deux jours.;qualite horrible le produit est casse apres deux jours
+A032;A025;Doublon exact;Smartphone;Site web;2026-10-09;Le produit est correct, sans plus. Rien de spécial.;le produit est correct sans plus rien de special
+A053;A046;Doublon exact;Casque audio;Application mobile;2026-10-17;La livraison était très lente et le colis est arrivé en retard.;la livraison etait tres lente et le colis est arrive en retard
+A074;A067;Doublon exact;Clavier;E-mail;2026-10-25;Très satisfait, le clavier est parfait et facile à utiliser.;tres satisfait le clavier est parfait et facile a utiliser
+A095;A088;Doublon exact;Souris;Site web;2026-11-03;Service client terrible, aucune réponse à ma réclamation.;service client terrible aucune reponse a ma reclamation
+A116;A109;Doublon exact;Écran;Réseaux sociaux;2026-11-11;Bonne qualité, mais le prix reste un peu élevé.;bonne qualite mais le prix reste un peu eleve

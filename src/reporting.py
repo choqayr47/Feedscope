@@ -184,6 +184,36 @@ def export_period_summary_csv(df_periods: pd.DataFrame, path: Path | None = None
     return out
 
 
+def _style_workbook(book) -> None:
+    """UI-ONLY : palette du site appliquée au classeur, sans toucher aux valeurs."""
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+
+    def fill(color: str) -> PatternFill:
+        return PatternFill("solid", fgColor=color)
+
+    line = Side(style="thin", color="524534")
+    border = Border(left=line, right=line, top=line, bottom=line)
+    accents = {
+        "Positif": "1EE0A1", "Neutre": "F5A623", "Négatif": "FF3B5C",
+        "Critique": "FF3B5C", "Haute": "E06D44", "Moyenne": "F5A623", "Basse": "1EE0A1",
+    }
+    for sheet in book.worksheets:
+        sheet.sheet_properties.tabColor = "F5A623"
+        sheet.sheet_view.showGridLines = False
+        sheet.freeze_panes = "A2"
+        for row in sheet.iter_rows():
+            for cell in row:
+                header = cell.row == 1
+                color = "452B00" if header else accents.get(str(cell.value), "E8E0EB")
+                cell.fill = fill("F5A623" if header else "1E1A22")
+                cell.font = Font(color=color, bold=header)
+                cell.border = border
+                cell.alignment = Alignment(vertical="top")
+        for column in sheet.columns:
+            width = max(len(str(c.value or "")) for c in column) + 3
+            sheet.column_dimensions[column[0].column_letter].width = min(width, 60)
+
+
 def export_excel_report(
     df_prioritized: pd.DataFrame,
     df_products: pd.DataFrame,
@@ -224,6 +254,7 @@ def export_excel_report(
         df_incoherent.to_excel(writer, sheet_name="Incohérences", index=False)
         df_no_note.to_excel(writer, sheet_name="Sans Note", index=False)
         df_duplicates.to_excel(writer, sheet_name="Doublons Supprimés", index=False)
+        _style_workbook(writer.book)  # UI-ONLY
 
     return out
 
@@ -273,18 +304,18 @@ def export_html_report(
 <meta charset="utf-8">
 <title>FeedScope — Rapport de synthèse</title>
 <style>
-  body {{ font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #0F1F3A; margin: 36px auto; max-width: 1120px; padding: 0 24px; background: #F6F8FB; line-height: 1.5; }}
-  .head {{ background: #0F1F3A; color: #FFFFFF; padding: 20px 24px; border-radius: 10px; margin-bottom: 22px; }}
-  .head h1 {{ margin: 0 0 4px 0; font-size: 22px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.02em; }}
-  .head p {{ margin: 0; color: #CBD5E1; font-size: 13px; }}
-  h2 {{ font-size: 15px; font-weight: 600; color: #0F1F3A; border-bottom: 2px solid #1D4ED8; padding-bottom: 6px; margin-top: 28px; }}
+  body {{ font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #E8E0EB; margin: 36px auto; max-width: 1120px; padding: 0 24px; background: #151219; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+  .head {{ background: #100D14; color: #E8E0EB; padding: 20px 24px; border-radius: 2px; border-bottom: 2px solid #F5A623; margin-bottom: 22px; }}
+  .head h1 {{ margin: 0 0 4px 0; font-size: 22px; font-weight: 700; color: #E8E0EB; letter-spacing: -0.02em; }}
+  .head p {{ margin: 0; color: #D7C3AE; font-size: 13px; }}
+  h2 {{ font-size: 15px; font-weight: 600; color: #E8E0EB; border-bottom: 2px solid #F5A623; padding-bottom: 6px; margin-top: 28px; }}
   .kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0; }}
-  .kpi {{ background: #FFFFFF; border: 1px solid #DCE2EA; border-radius: 8px; padding: 14px 16px; }}
-  .kpi .label {{ font-size: 11px; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }}
-  .kpi .value {{ font-size: 24px; font-weight: 700; color: #0F1F3A; margin-top: 4px; }}
-  table {{ border-collapse: collapse; width: 100%; background: #FFFFFF; font-size: 12.5px; margin-top: 10px; border: 1px solid #DCE2EA; border-radius: 8px; overflow: hidden; }}
-  th, td {{ border-bottom: 1px solid #DCE2EA; padding: 9px 11px; text-align: left; vertical-align: top; }}
-  th {{ background: #EDF1F6; color: #0F1F3A; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }}
+  .kpi {{ background: #1E1A22; border: 1px solid #524534; border-radius: 8px; padding: 14px 16px; }}
+  .kpi .label {{ font-size: 11px; color: #D7C3AE; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }}
+  .kpi .value {{ font-size: 24px; font-weight: 700; color: #E8E0EB; margin-top: 4px; }}
+  table {{ border-collapse: collapse; width: 100%; background: #1E1A22; font-size: 12.5px; margin-top: 10px; border: 1px solid #524534; border-radius: 8px; overflow: hidden; }}
+  th, td {{ border-bottom: 1px solid #524534; padding: 9px 11px; text-align: left; vertical-align: top; }}
+  th {{ background: #2D2831; color: #F5A623; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }}
   tr:last-child td {{ border-bottom: none; }}
 </style>
 </head>

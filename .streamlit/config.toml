@@ -1,9 +1,10 @@
+# UI-ONLY : palette Aetheris Telemetry (les tableaux st.dataframe lisent ce fichier)
 [theme]
-base = "light"
-primaryColor = "#1D4ED8"
-backgroundColor = "#F6F8FB"
-secondaryBackgroundColor = "#EDF1F6"
-textColor = "#0F1F3A"
+base = "dark"
+primaryColor = "#F5A623"
+backgroundColor = "#151219"
+secondaryBackgroundColor = "#221E26"
+textColor = "#E8E0EB"
 font = "sans serif"
 
 [client]

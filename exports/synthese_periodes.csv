@@ -1,0 +1,5 @@
+﻿periode;effectif;note_moyenne;score_sentiment_moyen;nb_positif;nb_neutre;nb_negatif;taux_positif_%;taux_neutre_%;taux_negatif_%;nb_incoherences;nb_sans_note;priorite_moyenne;theme_negatif_dominant;delta_sentiment;delta_note;delta_taux_negatif_pts
+2026-09;18;3.67;0.193;12;0;6;66.7;0.0;33.3;0;0;27.69;Qualité;;;
+2026-10;24;2.75;-0.277;6;6;12;25.0;25.0;50.0;0;0;44.84;Livraison;-0.47;-0.92;16.7
+2026-11;24;3.0;0.091;12;6;6;50.0;25.0;25.0;0;0;19.87;Service;0.368;0.25;-25.0
+2026-12;48;2.91;0.209;28;4;16;58.3;8.3;33.3;12;5;26.73;Qualité;0.118;-0.09;8.3

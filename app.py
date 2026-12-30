@@ -18,6 +18,8 @@ import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
 
+import theme  # UI-ONLY
+
 from src.config import (
     DEFAULT_REFERENCE_DATE,
     DEFAULT_WEIGHT_AGE,
@@ -44,19 +46,20 @@ from src.reporting import (
 # ---------------------------------------------------------------------------
 # Palette — Bleu marine, bleu, blanc
 # ---------------------------------------------------------------------------
-BG_PRIMARY = "#F6F8FB"
-BG_SECONDARY = "#EDF1F6"
-SURFACE = "#FFFFFF"
-NAVY = "#0F1F3A"
-TEXT_PRIMARY = "#0F1F3A"
-TEXT_SECONDARY = "#64748B"
-ACCENT = "#1D4ED8"
-ACCENT_SOFT = "#DBEAFE"
-BORDER = "#DCE2EA"
-POS_COLOR = "#1E6F50"
-NEG_MUTED = "#B43C3C"
-WARN_MUTED = "#A46619"
-NEU_MUTED = "#64748B"
+# UI-ONLY : les couleurs viennent de theme.py
+BG_PRIMARY = theme.BG
+BG_SECONDARY = theme.SURFACE_HIGH
+SURFACE = theme.SURFACE
+NAVY = theme.TEXT  # UI-ONLY : couleur des titres sur fond sombre
+TEXT_PRIMARY = theme.TEXT
+TEXT_SECONDARY = theme.TEXT_MUTED
+ACCENT = theme.CYAN
+ACCENT_SOFT = theme.SURFACE_HIGH
+BORDER = theme.BORDER
+POS_COLOR = theme.POSITIVE
+NEG_MUTED = theme.NEGATIVE
+WARN_MUTED = theme.NEUTRAL
+NEU_MUTED = theme.NEUTRAL
 
 SENTIMENT_COLORS = {
     "Positif": POS_COLOR,
@@ -77,7 +80,7 @@ st.set_page_config(
     page_title="FeedScope — Des retours clients aux décisions concrètes.",
     page_icon=FAVICON_SVG,
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="auto",  # UI-ONLY
 )
 
 # ---------------------------------------------------------------------------
@@ -118,7 +121,7 @@ st.markdown(
         align-items: center;
         justify-content: space-between;
         padding: 0.95rem 1.35rem;
-        background: {NAVY};
+        background: {SURFACE};
         border-radius: 10px;
         margin-bottom: 1.5rem;
       }}
@@ -195,7 +198,7 @@ st.markdown(
         color: {TEXT_SECONDARY} !important;
       }}
       div[data-testid="stRadio"] label:has(input:checked) {{
-        background: {NAVY} !important;
+        background: {BG_SECONDARY} !important;
         color: #FFFFFF !important;
         font-weight: 600 !important;
       }}
@@ -570,7 +573,7 @@ st.markdown(
       }}
       [data-testid="stFileUploaderDropzone"]:hover {{
         border-color: {ACCENT} !important;
-        background: #EFF5FF !important;
+        background: {theme.SURFACE} !important;
         box-shadow: 0 6px 18px rgba(29, 78, 216, 0.08) !important;
       }}
       [data-testid="stFileUploaderDropzoneInstructions"] > div > span {{
@@ -628,7 +631,7 @@ st.markdown(
       .stButton > button:hover, .stDownloadButton > button:hover {{
         border-color: {ACCENT} !important;
         color: {ACCENT} !important;
-        background: #F8FBFF !important;
+        background: {theme.SURFACE} !important;
       }}
       .stButton > button[kind="primary"], .stDownloadButton > button[kind="primary"] {{
         background: {ACCENT} !important;
@@ -636,7 +639,7 @@ st.markdown(
         border-color: {ACCENT} !important;
       }}
       .stButton > button[kind="primary"]:hover, .stDownloadButton > button[kind="primary"]:hover {{
-        background: #1E40AF !important;
+        background: {theme.BRASS} !important;
         color: #FFFFFF !important;
       }}
 
@@ -716,57 +719,15 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+theme.inject_theme()  # UI-ONLY : surcharge chargée après le CSS de base
 
 
 # ---------------------------------------------------------------------------
 # Helpers UI & Graphiques Plotly harmonisés
 # ---------------------------------------------------------------------------
 def _style_fig(fig: go.Figure, title: str = "", height: int = 360) -> go.Figure:
-    """Applique la charte éditoriale (typographie, grille fine, marges) à chaque graphique."""
-    fig.update_layout(
-        title=dict(
-            text=title,
-            font=dict(family="Inter, sans-serif", size=13.5, color=TEXT_PRIMARY),
-            x=0.0,
-            xanchor="left",
-            pad=dict(b=12),
-        ),
-        font=dict(family="Inter, sans-serif", size=12, color=TEXT_SECONDARY),
-        paper_bgcolor=SURFACE,
-        plot_bgcolor=SURFACE,
-        height=height,
-        margin=dict(l=20, r=20, t=54 if title else 28, b=36),
-        legend=dict(
-            orientation="h",
-            yanchor="bottom",
-            y=1.02,
-            xanchor="right",
-            x=1.0,
-            font=dict(size=11.5, color=TEXT_SECONDARY),
-            title=None,
-        ),
-        hoverlabel=dict(
-            bgcolor=TEXT_PRIMARY,
-            font_color="#FFFFFF",
-            font_family="Inter, sans-serif",
-            bordercolor=TEXT_PRIMARY,
-        ),
-    )
-    fig.update_xaxes(
-        showgrid=False,
-        linecolor=BORDER,
-        tickfont=dict(color=TEXT_SECONDARY, size=11),
-        title_font=dict(color=TEXT_SECONDARY, size=11.5),
-    )
-    fig.update_yaxes(
-        showgrid=True,
-        gridcolor="#E9EEF4",
-        zeroline=False,
-        linecolor="rgba(0,0,0,0)",
-        tickfont=dict(color=TEXT_SECONDARY, size=11),
-        title_font=dict(color=TEXT_SECONDARY, size=11.5),
-    )
-    return fig
+    """Applique la charte graphique commune à chaque graphique."""
+    return theme.style_figure(fig, title, height)  # UI-ONLY
 
 
 def _render_kpi(col, label: str, value: str, meta: str = "", tone: str = "") -> None:
@@ -784,12 +745,10 @@ def _render_kpi(col, label: str, value: str, meta: str = "", tone: str = "") -> 
 
 
 def _render_section_header(eyebrow: str, title: str, desc: str) -> None:
+    # UI-ONLY : l'en-tête répétitif en majuscules n'est plus affiché
     st.markdown(
-        f"""
-        <div class="section-eyebrow">{html.escape(eyebrow)}</div>
-        <h1 class="section-title">{html.escape(title)}</h1>
-        <p class="section-desc">{html.escape(desc)}</p>
-        """,
+        f'<h1 class="section-title">{html.escape(title)}</h1>'
+        f'<p class="section-desc">{html.escape(desc)}</p>',
         unsafe_allow_html=True,
     )
 
@@ -961,29 +920,13 @@ st.session_state.setdefault("uploader_nonce", 0)
 # ÉCRAN 0 : STUDIO D'IMPORTATION (quand aucun fichier n'est chargé)
 # ---------------------------------------------------------------------------
 if st.session_state["uploaded_df"] is None:
+    # UI-ONLY : page d'accueil compacte, même logique d'import
     _render_topbar()
-
-    st.markdown(
-        """
-        <div class="hero-wrap">
-          <h1 class="hero-title">Tous vos avis, au même endroit.</h1>
-          <p class="hero-sub">
-            Centralisez les retours clients, identifiez les problèmes récurrents et suivez leur évolution.
-          </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    _, center_col, _ = st.columns([0.2, 3.6, 0.2])
-    with center_col:
+    left, right = st.columns([1.35, 1], gap="large")
+    with left:
         st.markdown(
-            """
-            <div class="import-head">
-              <div class="import-title">Importer les avis</div>
-              <p class="import-desc">Ajoutez un fichier contenant vos retours clients pour commencer l'analyse.</p>
-            </div>
-            """,
+            '<h1 class="fs-title">Sachez quel avis traiter en premier.</h1>'
+            '<p class="fs-sub">Importez vos retours clients : FeedScope les nettoie, les analyse et les classe par priorité.</p>',
             unsafe_allow_html=True,
         )
         uploaded = st.file_uploader(
@@ -992,160 +935,31 @@ if st.session_state["uploaded_df"] is None:
             label_visibility="collapsed",
             key=f"feedback_uploader_{st.session_state['uploader_nonce']}",
         )
-        if uploaded is None and st.session_state["upload_error"] is not None:
+        if uploaded is None:
             st.session_state["upload_error"] = None
-
-        if uploaded is not None:
-            if st.session_state["upload_error"] is None:
-                try:
-                    parsed_df = load_uploaded_feedback_file(uploaded.getvalue(), uploaded.name)
-                    st.session_state["uploaded_df"] = parsed_df
-                    st.session_state["uploaded_name"] = uploaded.name
-                    st.rerun()
-                except Exception as exc:
-                    st.session_state["upload_error"] = (
-                        f"Impossible de lire ce fichier : {exc}"
-                    )
-
+        elif st.session_state["upload_error"] is None:
+            try:
+                parsed_df = load_uploaded_feedback_file(uploaded.getvalue(), uploaded.name)
+                st.session_state["uploaded_df"] = parsed_df
+                st.session_state["uploaded_name"] = uploaded.name
+                st.rerun()
+            except Exception as exc:
+                st.session_state["upload_error"] = f"Impossible de lire ce fichier : {exc}"
         if st.session_state["upload_error"] is not None:
-            st.markdown(
-                """
-                <style>
-                  [data-testid="stFileUploaderDropzone"]
-                  [data-testid="stBaseButton-borderlessIcon"] {
-                    display: none !important;
-                  }
-                </style>
-                """,
-                unsafe_allow_html=True,
-            )
+            # UI-ONLY : en cas d'erreur, seul "Effacer" reste proposé
+            st.markdown('<style>[data-testid="stFileUploader"] button {display:none !important;}</style>', unsafe_allow_html=True)
             st.error(st.session_state["upload_error"])
             if st.button("Effacer le fichier et réessayer"):
                 _reset_import_upload()
-
-        if uploaded is None and st.session_state["upload_error"] is None:
-            req_left, req_center, req_right = st.columns(3, gap="medium")
-
-            req_left.markdown(
-                """
-                <div class="req-card req-card--req">
-                  <span class="req-tag req-tag-req">Obligatoire</span>
-                  <div class="req-card-list">
-                    <div class="req-column"><code>commentaire_brut</code><span class="req-format">texte libre</span></div>
-                  </div>
-                  <div class="req-card-note">Alias : commentaire, avis, texte, review</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-            req_center.markdown(
-                """
-                <div class="req-card req-card--rec">
-                  <span class="req-tag req-tag-rec">Recommandées</span>
-                  <div class="req-card-list">
-                    <div class="req-column"><code>produit</code><span class="req-format">nom</span></div>
-                    <div class="req-column"><code>canal</code><span class="req-format">source</span></div>
-                    <div class="req-column"><code>date</code><span class="req-format">YYYY-MM-DD</span></div>
-                  </div>
-                  <div class="req-card-note">Comparaisons &amp; suivi par période</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-            req_right.markdown(
-                """
-                <div class="req-card req-card--opt">
-                  <span class="req-tag req-tag-opt">Optionnelle</span>
-                  <div class="req-card-list">
-                    <div class="req-column"><code>note</code><span class="req-format">(1–5)</span></div>
-                    <div class="req-column"><code>id_avis</code><span class="req-format">identifiant</span></div>
-                  </div>
-                  <div class="req-card-note">Sans note : avis toujours analysable</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-            st.markdown('<div style="height: 1.25rem;"></div>', unsafe_allow_html=True)
-            _, tpl_col, _ = st.columns([0.8, 1.9, 0.8])
-            tpl_col.download_button(
-                "Télécharger un modèle CSV vide",
-                data=build_blank_csv_template(),
-                file_name="modele_avis_clients.csv",
-                mime="text/csv",
-                use_container_width=True,
-            )
-
-        with st.expander("Ou saisir un avis manuellement", expanded=False):
-            st.caption(
-                "Ajoutez un retour sans importer de fichier. Il sera analysé avec le même pipeline."
-            )
+        st.download_button(
+            "Télécharger un modèle CSV vide",
+            data=build_blank_csv_template(),
+            file_name="modele_avis_clients.csv",
+            mime="text/csv",
+        )
+        with st.expander("Ou saisir un avis manuellement"):
             _render_manual_review_form(None, "manual_review_landing")
-
-    st.markdown(
-        """
-        <div class="overview-section">
-          <div class="overview-head">
-            <h2 class="overview-title">Ce que fait FeedScope</h2>
-            <p class="overview-sub">
-              À partir de votre fichier d'avis clients, l'application automatise le nettoyage,
-              l'analyse de sentiment, la détection d'incohérences et le reporting décisionnel.
-            </p>
-          </div>
-          <div class="uc-grid">
-            <div class="uc-card">
-              <div class="uc-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
-              </div>
-              <div class="uc-title">Nettoyage &amp; déduplication</div>
-            <p class="uc-desc">Des commentaires propres, sans doublons cachés.</p>
-            <span class="uc-badge">Bruit → données propres</span>
-            </div>
-            <div class="uc-card">
-              <div class="uc-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-              </div>
-            <div class="uc-title">Analyse de sentiment</div>
-            <p class="uc-desc">Une polarité claire : positif, neutre ou négatif.</p>
-            <span class="uc-badge">Texte → émotion</span>
-            </div>
-            <div class="uc-card">
-              <div class="uc-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11 3H4v7l9.59 9.59a2 2 0 0 0 2.82 0l4.18-4.18a2 2 0 0 0 0-2.82Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
-              </div>
-              <div class="uc-title">Classification des motifs</div>
-            <p class="uc-desc">Chaque retour relié à son thème principal.</p>
-            <span class="uc-badge">Avis → motifs</span>
-            </div>
-            <div class="uc-card">
-              <div class="uc-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              </div>
-              <div class="uc-title">Détection d'incohérences</div>
-            <p class="uc-desc">Les écarts entre note et commentaire sont signalés.</p>
-            <span class="uc-badge">Écart → alerte</span>
-            </div>
-            <div class="uc-card">
-              <div class="uc-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-              </div>
-              <div class="uc-title">Priorisation déterministe</div>
-            <p class="uc-desc">Les urgences sont classées avec une règle stable.</p>
-            <span class="uc-badge">Liste → priorité</span>
-            </div>
-            <div class="uc-card">
-              <div class="uc-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-              </div>
-              <div class="uc-title">Comparaisons, exports &amp; alertes</div>
-            <p class="uc-desc">Comparez, exportez et suivez les tendances clés.</p>
-            <span class="uc-badge">Données → décisions</span>
-            </div>
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    right.markdown(theme.LANDING_PANEL, unsafe_allow_html=True)
 
     st.stop()
 
@@ -1183,8 +997,8 @@ pending_page = st.session_state.pop("pending_main_page", None)
 if pending_page is not None:
     st.session_state["main_page"] = pending_page
 
-nav_col, action_col = st.columns([4.2, 1.0])
-with nav_col:
+# UI-ONLY : navigation déplacée dans le rail latéral (mêmes clés et libellés)
+with st.sidebar:
     page = st.radio(
         "Navigation",
         [
@@ -1198,7 +1012,6 @@ with nav_col:
         label_visibility="collapsed",
         key="main_page",
     )
-with action_col:
     if st.button("Changer de fichier", use_container_width=True):
         _reset_import_upload()
 
@@ -1329,7 +1142,7 @@ if page == "Aperçu":
             )
             fig_donut.update_traces(
                 textinfo="percent",
-                textfont=dict(family="Inter, sans-serif", size=12, color="#FFFFFF"),
+                textfont=dict(size=12, color=theme.BG),
                 marker=dict(line=dict(color=SURFACE, width=3)),
             )
             fig_donut.add_annotation(
@@ -1388,7 +1201,7 @@ if page == "Aperçu":
                 )
             )
             fig_trend.update_layout(
-                yaxis=dict(title="Effectif", showgrid=True, gridcolor="#E9EEF4"),
+                yaxis=dict(title="Effectif", showgrid=True, gridcolor=theme.GRID),  # UI-ONLY
                 yaxis2=dict(
                     title="Score [-1, +1]",
                     overlaying="y",
@@ -1453,12 +1266,12 @@ elif page == "Comparaisons":
                 orientation="h",
                 text="effectif_total",
                 color="taux_negatif_%",
-                color_continuous_scale=[[0.0, "#93C5FD"], [0.55, WARN_MUTED], [1.0, NEG_MUTED]],
+                color_continuous_scale=theme.SCALE_NEGATIVE_RATE,
                 labels={"taux_negatif_%": "% négatif", "produit": ""},
             )
-            fig_pn.update_traces(texttemplate="n = %{text}", textposition="outside")
+            fig_pn.update_traces(texttemplate="n = %{text}", textposition="outside", cliponaxis=False)  # UI-ONLY
             fig_pn.update_layout(coloraxis_showscale=False, bargap=0.35)
-            c1.plotly_chart(_style_fig(fig_pn, "Taux négatif par produit (avec effectif)", height=360), use_container_width=True)
+            c1.plotly_chart(_style_fig(fig_pn, "Taux négatif par produit (avec effectif)", height=360).update_layout(margin_r=56), use_container_width=True)  # UI-ONLY
 
             fig_ps = px.bar(
                 df_prod,
@@ -1489,7 +1302,7 @@ elif page == "Comparaisons":
                 y="effectif_total",
                 text="effectif_total",
                 color="taux_negatif_%",
-                color_continuous_scale=[[0.0, "#93C5FD"], [0.55, WARN_MUTED], [1.0, NEG_MUTED]],
+                color_continuous_scale=theme.SCALE_NEGATIVE_RATE,
                 labels={"canal": "", "effectif_total": "Effectif"},
             )
             fig_ce.update_traces(textposition="outside")
@@ -1502,7 +1315,7 @@ elif page == "Comparaisons":
                 y="score_sentiment_moyen",
                 text="effectif_total",
                 color="score_sentiment_moyen",
-                color_continuous_scale=[[0.0, NEG_MUTED], [0.5, "#CBD5E1"], [1.0, POS_COLOR]],
+                color_continuous_scale=theme.SCALE_SENTIMENT,
                 range_color=[-1, 1],
                 labels={"canal": "", "score_sentiment_moyen": "Score moyen"},
             )
@@ -1528,7 +1341,7 @@ elif page == "Comparaisons":
                     mat_neg,
                     text_auto=True,
                     aspect="auto",
-                    color_continuous_scale=[[0.0, "#EFF4FC"], [0.5, "#CBD5E1"], [1.0, NEG_MUTED]],
+                    color_continuous_scale=theme.SCALE_HEATMAP,
                     labels=dict(x="", y="", color="% négatif"),
                 )
                 st.plotly_chart(_style_fig(fig_hm, "% d'avis négatifs — Produit × Canal", height=360), use_container_width=True)
@@ -1656,7 +1469,7 @@ elif page == "Priorités":
                 <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
                   <span class="badge {sent_cls}">{html.escape(str(row['sentiment']))} ({row['score_sentiment']})</span>
                   <span class="badge {coh_cls}">{html.escape(str(row['statut_coherence']))}</span>
-                  <span class="badge badge-warn">Priorité {row['score_priorite']} · {html.escape(str(row['niveau_priorite']))}</span>
+                  <span class="badge badge-warn" style="color:{theme.PRIORITY_COLORS.get(str(row['niveau_priorite']), theme.BRASS)}">Priorité {row['score_priorite']} · {html.escape(str(row['niveau_priorite']))}</span>
                 </div>
               </div>
               <div class="inspector-quote">« {html.escape(str(row['commentaire_brut']))} »</div>

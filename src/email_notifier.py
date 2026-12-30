@@ -119,17 +119,17 @@ def generate_critical_alert_email(
     subject = f"[ALERTE FEEDBACK] {len(alerts_df)} avis critique(s) / incohérent(s) à traiter"
     html_body = f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><style>
-body {{ font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #0F1F3A; background: #F6F8FB; margin: 0; padding: 20px; }}
-.card {{ background: #FFFFFF; border: 1px solid #DCE2EA; border-radius: 10px; overflow: hidden; }}
-.head {{ background: #0F1F3A; color: #FFFFFF; padding: 14px 20px; }}
-.head h2 {{ margin: 0; font-size: 16px; font-weight: 600; color: #FFFFFF; }}
+body {{ font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #E8E0EB; background: #151219; margin: 0; padding: 20px; }}
+.card {{ background: #1E1A22; border: 1px solid #524534; border-radius: 10px; overflow: hidden; }}
+.head {{ background: #100D14; color: #E8E0EB; padding: 14px 20px; }}
+.head h2 {{ margin: 0; font-size: 16px; font-weight: 600; color: #E8E0EB; }}
 .body {{ padding: 18px 20px; }}
-p {{ color: #64748B; font-size: 13px; margin: 0 0 14px 0; }}
-table {{ border-collapse: collapse; width: 100%; font-size: 12px; border: 1px solid #DCE2EA; }}
+p {{ color: #D7C3AE; font-size: 13px; margin: 0 0 14px 0; }}
+table {{ border-collapse: collapse; width: 100%; font-size: 12px; border: 1px solid #524534; }}
 .table-wrap {{ max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }}
 .table-wrap table {{ min-width: 900px; }}
-th, td {{ border-bottom: 1px solid #DCE2EA; padding: 8px 10px; text-align: left; vertical-align: top; }}
-th {{ background: #EDF1F6; color: #0F1F3A; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }}
+th, td {{ border-bottom: 1px solid #524534; padding: 8px 10px; text-align: left; vertical-align: top; }}
+th {{ background: #2D2831; color: #F5A623; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }}
 </style></head><body><div class="card">
 <div class="head"><h2>FeedScope — Alerte avis critiques &amp; incohérences</h2></div>
 <div class="body">
@@ -221,20 +221,20 @@ def generate_periodic_digest_email(
     subject = f"[SYNTHÈSE FEEDBACK] Rapport périodique ({n_total} avis analysés)"
     html_body = f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><style>
-body {{ font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #0F1F3A; background: #F6F8FB; margin: 0; padding: 20px; }}
-.card {{ background: #FFFFFF; border: 1px solid #DCE2EA; border-radius: 10px; overflow: hidden; }}
-.head {{ background: #0F1F3A; color: #FFFFFF; padding: 14px 20px; }}
-.head h2 {{ margin: 0; font-size: 16px; font-weight: 600; color: #FFFFFF; }}
+body {{ font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #E8E0EB; background: #151219; margin: 0; padding: 20px; }}
+.card {{ background: #1E1A22; border: 1px solid #524534; border-radius: 10px; overflow: hidden; }}
+.head {{ background: #100D14; color: #E8E0EB; padding: 14px 20px; }}
+.head h2 {{ margin: 0; font-size: 16px; font-weight: 600; color: #E8E0EB; }}
 .body {{ padding: 18px 20px; }}
-h3 {{ color: #0F1F3A; font-size: 13.5px; margin: 16px 0 8px 0; }}
+h3 {{ color: #E8E0EB; font-size: 13.5px; margin: 16px 0 8px 0; }}
 ul {{ list-style: none; padding: 0; margin: 0 0 14px 0; display: flex; flex-wrap: wrap; gap: 10px; }}
-li {{ background: #EDF1F6; border: 1px solid #DCE2EA; border-radius: 6px; padding: 7px 11px; font-size: 12.5px; color: #0F1F3A; }}
-table {{ border-collapse: collapse; width: 100%; font-size: 12px; border: 1px solid #DCE2EA; }}
+li {{ background: #2D2831; border: 1px solid #524534; border-radius: 6px; padding: 7px 11px; font-size: 12.5px; color: #E8E0EB; }}
+table {{ border-collapse: collapse; width: 100%; font-size: 12px; border: 1px solid #524534; }}
 .table-wrap {{ max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }}
 .table-wrap table {{ min-width: 900px; }}
-th, td {{ border-bottom: 1px solid #DCE2EA; padding: 8px 10px; text-align: left; }}
-th {{ background: #EDF1F6; color: #0F1F3A; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }}
-.foot {{ color: #64748B; font-size: 12px; margin-top: 14px; }}
+th, td {{ border-bottom: 1px solid #524534; padding: 8px 10px; text-align: left; }}
+th {{ background: #2D2831; color: #F5A623; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }}
+.foot {{ color: #D7C3AE; font-size: 12px; margin-top: 14px; }}
 </style></head><body><div class="card">
 <div class="head"><h2>FeedScope — Synthèse périodique</h2></div>
 <div class="body">
