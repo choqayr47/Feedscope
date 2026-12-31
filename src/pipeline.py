@@ -152,14 +152,14 @@ def _read_csv_flexible(raw_bytes: bytes) -> pd.DataFrame:
 
 
 def load_uploaded_feedback_file(file_bytes: bytes, filename: str) -> pd.DataFrame:
-    """Charge et normalise un fichier CSV ou Excel importé par l'utilisateur."""
+    """Charge et normalise un fichier CSV ou Excel (.xlsx/.xls) importé par l'utilisateur."""
     lower_name = filename.lower()
     if lower_name.endswith((".xlsx", ".xls")):
         raw_df = pd.read_excel(io.BytesIO(file_bytes))
     elif lower_name.endswith(".csv"):
         raw_df = _read_csv_flexible(file_bytes)
     else:
-        raise ValueError("Format non pris en charge. Importez un fichier .csv ou .xlsx.")
+        raise ValueError("Format non pris en charge. Importez un fichier .csv, .xlsx ou .xls.")
 
     if raw_df.empty:
         raise ValueError("Le fichier importé ne contient aucun avis.")

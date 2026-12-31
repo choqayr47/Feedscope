@@ -6,6 +6,8 @@ import pandas as pd
 import pytest
 
 import src.email_notifier as email_notifier
+import src.pipeline as pipeline_module
+import src.reporting as reporting_module
 from src.analysis import compute_inconsistencies_and_priority, sort_prioritized_stable
 from src.cleaning import clean_and_deduplicate
 from src.config import NO_TOPIC_LABEL, PRODUCTS, RAW_REVIEWS_PATH
@@ -19,6 +21,28 @@ from src.pipeline import (
     run_pipeline,
 )
 from src.sentiment import analyze_review_text, apply_sentiment_and_topics
+
+
+@pytest.fixture(autouse=True)
+def _isolate_generated_files(monkeypatch, tmp_path):
+    """Redirige les exports, e-mails et fichiers traités vers un dossier temporaire."""
+    exports_dir = tmp_path / "exports"
+    emails_dir = exports_dir / "emails_simules"
+    processed_dir = tmp_path / "processed"
+    emails_dir.mkdir(parents=True)
+    processed_dir.mkdir(parents=True)
+
+    monkeypatch.setattr(pipeline_module, "ensure_directories", lambda: None)
+    monkeypatch.setattr(reporting_module, "ensure_directories", lambda: None)
+    monkeypatch.setattr(email_notifier, "ensure_directories", lambda: None)
+
+    monkeypatch.setattr(email_notifier, "EMAILS_DIR", emails_dir)
+    monkeypatch.setattr(pipeline_module, "PROCESSED_REVIEWS_PATH", processed_dir / "avis_analyses.csv")
+    monkeypatch.setattr(pipeline_module, "DUPLICATES_LOG_PATH", processed_dir / "journal_doublons.csv")
+    monkeypatch.setattr(reporting_module, "PRIORITIZED_EXPORT_PATH", exports_dir / "liste_priorisee.csv")
+    monkeypatch.setattr(reporting_module, "PERIOD_SUMMARY_EXPORT_PATH", exports_dir / "synthese_periodes.csv")
+    monkeypatch.setattr(reporting_module, "EXCEL_REPORT_PATH", exports_dir / "rapport_feedbacks.xlsx")
+    monkeypatch.setattr(reporting_module, "HTML_REPORT_PATH", exports_dir / "rapport_synthese.html")
 
 
 @pytest.fixture()

@@ -1,10 +1,8 @@
 """Interface web FeedScope — Gestion et analyse des feedbacks clients (Projet 15).
 
-Identité visuelle :
-- Police : Inter (système en repli)
-- Palette : Bleu marine foncé (#0F1F3A), Bleu (#1D4ED8), Blanc (#FFFFFF),
-  Gris-bleu clair (#F6F8FB / #EDF1F6 / #DCE2EA)
-- Sources de données : fichier importé ou avis saisis manuellement par l'utilisateur.
+Identité visuelle : thème sombre « Aetheris Telemetry » défini dans theme.py
+(fond #151219, ambre #F5A623, cyan #00E3FD, polices Space Grotesk / Commissioner).
+Sources de données : fichier importé ou avis saisis manuellement par l'utilisateur.
 """
 
 from __future__ import annotations

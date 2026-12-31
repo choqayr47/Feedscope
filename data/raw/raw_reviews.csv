@@ -1,0 +1,121 @@
+﻿id_avis,produit,note,date,canal,commentaire
+A001,Ordinateur portable,5.0,2026-09-08,Site web,"Excellent ordinateur portable, très bonne qualité et je suis satisfait."
+A002,Ordinateur portable,4.0,2026-09-15,Application mobile,"Bon rapport qualité prix, fonctionne très bien."
+A003,Ordinateur portable,2.0,2026-09-22,E-mail,"Produit trop cher pour cette qualité, je suis déçu."
+A004,Ordinateur portable,1.0,2026-10-02,Réseaux sociaux,"Qualité horrible, le produit est cassé après deux jours."
+A005,Ordinateur portable,3.0,2026-10-09,Site web,"Le produit est correct, sans plus. Rien de spécial."
+A006,Ordinateur portable,2.0,2026-10-17,Application mobile,La livraison était très lente et le colis est arrivé en retard.
+A007,Ordinateur portable,5.0,2026-10-25,E-mail,"Très satisfait, le ordinateur portable est parfait et facile à utiliser."
+A008,Ordinateur portable,1.0,2026-11-03,Site web,"Service client terrible, aucune réponse à ma réclamation."
+A009,Ordinateur portable,4.0,2026-11-11,Réseaux sociaux,"Bonne qualité, mais le prix reste un peu élevé."
+A010,Ordinateur portable,2.0,2026-11-19,E-mail,Le support est mauvais et le service client ne m'aide pas.
+A011,Ordinateur portable,5.0,2026-11-27,Application mobile,"J'adore ce ordinateur portable, il est excellent !"
+A012,Ordinateur portable,1.0,2026-12-03,Site web,Très mauvaise expérience : livraison en retard et emballage endommagé.
+A013,Ordinateur portable,1.0,2026-10-02,Réseaux sociaux,"Qualité horrible, le produit est cassé après deux jours."
+A014,Ordinateur portable,4.0,2026-12-10,E-mail,"Livraison rapide, produit conforme et bon service."
+A015,Ordinateur portable,2.0,2026-12-12,Site web,"Beaucoup trop coûteux, le prix est excessif."
+A016,Ordinateur portable,,2026-12-14,Application mobile,"J'adore ce produit, il est vraiment excellent."
+A017,Ordinateur portable,5.0,2026-12-16,Site web,"Horrible, qualité défectueuse et je regrette cet achat."
+A018,Ordinateur portable,1.0,2026-12-18,E-mail,"Je suis très satisfait, le produit est excellent."
+A019,Ordinateur portable,4.0,2026-12-20,Réseaux sociaux,"Le colis est arrivé rapidement, merci pour le bon service."
+A020,Ordinateur portable,3.0,2026-12-22,Application mobile,Ordinateur portable : Le produit est silencieux et son design est agréable.
+A021,Smartphone,5.0,2026-09-08,Site web,"Excellent smartphone, très bonne qualité et je suis satisfait."
+A022,Smartphone,4.0,2026-09-15,Application mobile,"Bon rapport qualité prix, fonctionne très bien."
+A023,Smartphone,2.0,2026-09-22,E-mail,"Produit trop cher pour cette qualité, je suis déçu."
+A024,Smartphone,1.0,2026-10-02,Réseaux sociaux,"Qualité horrible, le produit est cassé après deux jours."
+A025,Smartphone,3.0,2026-10-09,Site web,"Le produit est correct, sans plus. Rien de spécial."
+A026,Smartphone,2.0,2026-10-17,Application mobile,La livraison était très lente et le colis est arrivé en retard.
+A027,Smartphone,5.0,2026-10-25,E-mail,"Très satisfait, le smartphone est parfait et facile à utiliser."
+A028,Smartphone,1.0,2026-11-03,Site web,"Service client terrible, aucune réponse à ma réclamation."
+A029,Smartphone,4.0,2026-11-11,Réseaux sociaux,"Bonne qualité, mais le prix reste un peu élevé."
+A030,Smartphone,2.0,2026-11-19,E-mail,Le support est mauvais et le service client ne m'aide pas.
+A031,Smartphone,5.0,2026-11-27,Application mobile,"J'adore ce smartphone, il est excellent !"
+A032,Smartphone,3.0,2026-10-09,Site web,"Le produit est correct, sans plus. Rien de spécial."
+A033,Smartphone,3.0,2026-12-07,Réseaux sociaux,"Le produit répond à mes attentes, qualité moyenne."
+A034,Smartphone,4.0,2026-12-10,E-mail,"Livraison rapide, produit conforme et bon service."
+A035,Smartphone,2.0,2026-12-12,Site web,"Beaucoup trop coûteux, le prix est excessif."
+A036,Smartphone,,2026-12-14,Application mobile,"J'adore ce produit, il est vraiment excellent."
+A037,Smartphone,5.0,2026-12-16,Site web,"Horrible, qualité défectueuse et je regrette cet achat."
+A038,Smartphone,1.0,2026-12-18,E-mail,"Je suis très satisfait, le produit est excellent."
+A039,Smartphone,4.0,2026-12-20,Réseaux sociaux,"Le colis est arrivé rapidement, merci pour le bon service."
+A040,Smartphone,3.0,2026-12-22,Application mobile,Smartphone : Le produit est silencieux et son design est agréable.
+A041,Casque audio,5.0,2026-09-08,Site web,"Excellent casque audio, très bonne qualité et je suis satisfait."
+A042,Casque audio,4.0,2026-09-15,Application mobile,"Bon rapport qualité prix, fonctionne très bien."
+A043,Casque audio,2.0,2026-09-22,E-mail,"Produit trop cher pour cette qualité, je suis déçu."
+A044,Casque audio,1.0,2026-10-02,Réseaux sociaux,"Qualité horrible, le produit est cassé après deux jours."
+A045,Casque audio,3.0,2026-10-09,Site web,"Le produit est correct, sans plus. Rien de spécial."
+A046,Casque audio,2.0,2026-10-17,Application mobile,La livraison était très lente et le colis est arrivé en retard.
+A047,Casque audio,5.0,2026-10-25,E-mail,"Très satisfait, le casque audio est parfait et facile à utiliser."
+A048,Casque audio,1.0,2026-11-03,Site web,"Service client terrible, aucune réponse à ma réclamation."
+A049,Casque audio,4.0,2026-11-11,Réseaux sociaux,"Bonne qualité, mais le prix reste un peu élevé."
+A050,Casque audio,2.0,2026-11-19,E-mail,Le support est mauvais et le service client ne m'aide pas.
+A051,Casque audio,5.0,2026-11-27,Application mobile,"J'adore ce casque audio, il est excellent !"
+A052,Casque audio,1.0,2026-12-03,Site web,Très mauvaise expérience : livraison en retard et emballage endommagé.
+A053,Casque audio,2.0,2026-10-17,Application mobile,La livraison était très lente et le colis est arrivé en retard.
+A054,Casque audio,4.0,2026-12-10,E-mail,"Livraison rapide, produit conforme et bon service."
+A055,Casque audio,2.0,2026-12-12,Site web,"Beaucoup trop coûteux, le prix est excessif."
+A056,Casque audio,,2026-12-14,Application mobile,"J'adore ce produit, il est vraiment excellent."
+A057,Casque audio,5.0,2026-12-16,Site web,"Horrible, qualité défectueuse et je regrette cet achat."
+A058,Casque audio,1.0,2026-12-18,E-mail,"Je suis très satisfait, le produit est excellent."
+A059,Casque audio,4.0,2026-12-20,Réseaux sociaux,"Le colis est arrivé rapidement, merci pour le bon service."
+A060,Casque audio,3.0,2026-12-22,Application mobile,Casque audio : Le produit est silencieux et son design est agréable.
+A061,Clavier,5.0,2026-09-08,Site web,"Excellent clavier, très bonne qualité et je suis satisfait."
+A062,Clavier,4.0,2026-09-15,Application mobile,"Bon rapport qualité prix, fonctionne très bien."
+A063,Clavier,2.0,2026-09-22,E-mail,"Produit trop cher pour cette qualité, je suis déçu."
+A064,Clavier,1.0,2026-10-02,Réseaux sociaux,"Qualité horrible, le produit est cassé après deux jours."
+A065,Clavier,3.0,2026-10-09,Site web,"Le produit est correct, sans plus. Rien de spécial."
+A066,Clavier,2.0,2026-10-17,Application mobile,La livraison était très lente et le colis est arrivé en retard.
+A067,Clavier,5.0,2026-10-25,E-mail,"Très satisfait, le clavier est parfait et facile à utiliser."
+A068,Clavier,1.0,2026-11-03,Site web,"Service client terrible, aucune réponse à ma réclamation."
+A069,Clavier,4.0,2026-11-11,Réseaux sociaux,"Bonne qualité, mais le prix reste un peu élevé."
+A070,Clavier,2.0,2026-11-19,E-mail,Le support est mauvais et le service client ne m'aide pas.
+A071,Clavier,5.0,2026-11-27,Application mobile,"J'adore ce clavier, il est excellent !"
+A072,Clavier,1.0,2026-12-03,Site web,Très mauvaise expérience : livraison en retard et emballage endommagé.
+A073,Clavier,3.0,2026-12-07,Réseaux sociaux,"Le produit répond à mes attentes, qualité moyenne."
+A074,Clavier,5.0,2026-10-25,E-mail,"Très satisfait, le clavier est parfait et facile à utiliser."
+A075,Clavier,2.0,2026-12-12,Site web,"Beaucoup trop coûteux, le prix est excessif."
+A076,Clavier,,2026-12-14,Application mobile,"J'adore ce produit, il est vraiment excellent."
+A077,Clavier,5.0,2026-12-16,Site web,"Horrible, qualité défectueuse et je regrette cet achat."
+A078,Clavier,1.0,2026-12-18,E-mail,"Je suis très satisfait, le produit est excellent."
+A079,Clavier,4.0,2026-12-20,Réseaux sociaux,"Le colis est arrivé rapidement, merci pour le bon service."
+A080,Clavier,3.0,2026-12-22,Application mobile,Clavier : Le produit est silencieux et son design est agréable.
+A081,Souris,5.0,2026-09-08,Site web,"Excellent souris, très bonne qualité et je suis satisfait."
+A082,Souris,4.0,2026-09-15,Application mobile,"Bon rapport qualité prix, fonctionne très bien."
+A083,Souris,2.0,2026-09-22,E-mail,"Produit trop cher pour cette qualité, je suis déçu."
+A084,Souris,1.0,2026-10-02,Réseaux sociaux,"Qualité horrible, le produit est cassé après deux jours."
+A085,Souris,3.0,2026-10-09,Site web,"Le produit est correct, sans plus. Rien de spécial."
+A086,Souris,2.0,2026-10-17,Application mobile,La livraison était très lente et le colis est arrivé en retard.
+A087,Souris,5.0,2026-10-25,E-mail,"Très satisfait, le souris est parfait et facile à utiliser."
+A088,Souris,1.0,2026-11-03,Site web,"Service client terrible, aucune réponse à ma réclamation."
+A089,Souris,4.0,2026-11-11,Réseaux sociaux,"Bonne qualité, mais le prix reste un peu élevé."
+A090,Souris,2.0,2026-11-19,E-mail,Le support est mauvais et le service client ne m'aide pas.
+A091,Souris,5.0,2026-11-27,Application mobile,"J'adore ce souris, il est excellent !"
+A092,Souris,1.0,2026-12-03,Site web,Très mauvaise expérience : livraison en retard et emballage endommagé.
+A093,Souris,3.0,2026-12-07,Réseaux sociaux,"Le produit répond à mes attentes, qualité moyenne."
+A094,Souris,4.0,2026-12-10,E-mail,"Livraison rapide, produit conforme et bon service."
+A095,Souris,1.0,2026-11-03,Site web,"Service client terrible, aucune réponse à ma réclamation."
+A096,Souris,,2026-12-14,Application mobile,"J'adore ce produit, il est vraiment excellent."
+A097,Souris,5.0,2026-12-16,Site web,"Horrible, qualité défectueuse et je regrette cet achat."
+A098,Souris,1.0,2026-12-18,E-mail,"Je suis très satisfait, le produit est excellent."
+A099,Souris,4.0,2026-12-20,Réseaux sociaux,"Le colis est arrivé rapidement, merci pour le bon service."
+A100,Souris,3.0,2026-12-22,Application mobile,Souris : Le produit est silencieux et son design est agréable.
+A101,Écran,5.0,2026-09-08,Site web,"Excellent écran, très bonne qualité et je suis satisfait."
+A102,Écran,4.0,2026-09-15,Application mobile,"Bon rapport qualité prix, fonctionne très bien."
+A103,Écran,2.0,2026-09-22,E-mail,"Produit trop cher pour cette qualité, je suis déçu."
+A104,Écran,1.0,2026-10-02,Réseaux sociaux,"Qualité horrible, le produit est cassé après deux jours."
+A105,Écran,3.0,2026-10-09,Site web,"Le produit est correct, sans plus. Rien de spécial."
+A106,Écran,2.0,2026-10-17,Application mobile,La livraison était très lente et le colis est arrivé en retard.
+A107,Écran,5.0,2026-10-25,E-mail,"Très satisfait, le écran est parfait et facile à utiliser."
+A108,Écran,1.0,2026-11-03,Site web,"Service client terrible, aucune réponse à ma réclamation."
+A109,Écran,4.0,2026-11-11,Réseaux sociaux,"Bonne qualité, mais le prix reste un peu élevé."
+A110,Écran,2.0,2026-11-19,E-mail,Le support est mauvais et le service client ne m'aide pas.
+A111,Écran,5.0,2026-11-27,Application mobile,"J'adore ce écran, il est excellent !"
+A112,Écran,1.0,2026-12-03,Site web,Très mauvaise expérience : livraison en retard et emballage endommagé.
+A113,Écran,3.0,2026-12-07,Réseaux sociaux,"Le produit répond à mes attentes, qualité moyenne."
+A114,Écran,4.0,2026-12-10,E-mail,"Livraison rapide, produit conforme et bon service."
+A115,Écran,2.0,2026-12-12,Site web,"Beaucoup trop coûteux, le prix est excessif."
+A116,Écran,4.0,2026-11-11,Réseaux sociaux,"Bonne qualité, mais le prix reste un peu élevé."
+A117,Écran,5.0,2026-12-16,Site web,"Horrible, qualité défectueuse et je regrette cet achat."
+A118,Écran,1.0,2026-12-18,E-mail,"Je suis très satisfait, le produit est excellent."
+A119,Écran,4.0,2026-12-20,Réseaux sociaux,"Le colis est arrivé rapidement, merci pour le bon service."
+A120,Écran,3.0,2026-12-22,Application mobile,Écran : Le produit est silencieux et son design est agréable.
